@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+#include <limits.h> 
+#include <unistd.h>
 
 /* 
 
@@ -7,8 +9,8 @@ FULL LIST:
 
 exit - Y
 echo - Y
-pwd 
-cd
+pwd - Y
+cd 
 ls
 mkdir
 rmdir
@@ -63,6 +65,13 @@ void echoCommand(char input[]) {
    printf("%s\n", input + 5);
 }
 
+// function for pwd command
+void pwdCommand() {
+   char cwd[PATH_MAX];
+   getcwd(cwd, sizeof(cwd));
+   printf("%s\n", cwd);
+}
+
 // function for unknown command
 void unknownCommand(char input[]) {
    printf("Unknown command: %s\n", input);
@@ -79,10 +88,10 @@ void selectCommand(char input[]) {
 
    command[firstSpacePos] = '\0';
 
-   char *commandNames[] = {"echo"};
+   char *commandNames[] = {"echo", "pwd"};
 
    void (*commands[])(char[]) = {
-      echoCommand
+      echoCommand, pwdCommand
    };
 
    int commandSize = sizeof(commandNames) / sizeof(commandNames[0]);
